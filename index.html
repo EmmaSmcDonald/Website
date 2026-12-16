@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7807860073012741" crossorigin="anonymous"></script-->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="QR-style.css">
+    <link rel="icon" type="image/png" href="Frog.jpg">
+    <title>QR Code Generator</title>
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="controls">
+            <div class="input-wrapper fade-in-up">
+            <img class="placeholder-box input-back" src="images/clear1.png" alt="Input Backing" />
+            <!--img class="placeholder-box input-icon" src="images/whiteCircle.png" alt="Input Icon" /-->
+            <img class="input-logo" src="images/TriskelNuaLogo.png" alt="Input Icon" />
+            <input type="text" id="text-input" placeholder="Enter link here" />
+            <button id="paste-button">Paste</button>
+        </div>
+
+        <div class="canvas-row">
+            <div class="qr-wrapper">
+                <img class="placeholder-box qr-back" src="images/clear1.png" alt="QR Backing" />
+                <img id="placeholder-qr" src="defaultQR.png" alt="Default QR Code" />
+                <canvas id="qr-canvas" style="display: none;"></canvas>
+            </div>
+
+            <div class="toggle-wrapper">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="transparent-toggle" />
+                    <span class="slider"></span>
+                </label>
+                <span class="toggle-label">Transparent background</span>
+            </div>
+        </div>
+
+        <div class="color-section">
+            <img class="placeholder-box color-inputs-back" src="images/clear1.png" alt="Colour Inputs Backing" />
+            <img class="placeholder-box color-back" src="images/clear1.png" alt="Color Picker Backing" />
+            <div class="color-back">
+                <div class="glass-shine"></div>
+            </div>
+            <div class="color-row">
+                <div class="color-group">
+                    <label for="colour-foreground">Primary Colour:</label>
+                    <input type="color" id="colour-foreground" value="#000000" />
+                </div>
+                <div class="color-group">
+                    <label for="colour-background">Background Colour:</label>
+                    <div class="colour-wrapper">
+                        <input type="color" id="colour-background" value="#ffffff" />
+                        <div class="colour-overlay" id="bg-overlay"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button id="generate-btn">Generate</button>
+            <div class="export-grid">
+                <button id="export-png-btn">Export as PNG</button>
+                <button id="export-svg-btn">Export as SVG</button>
+                <button id="export-pdf-btn">Export as PDF</button>
+                <button id="export-jpg-btn">Export as JPG</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="qr-svg-container"></div>
+    </div>
+
+    <script src="qrcodegen.js"></script><!-- library used to convert text to a QR code -->
+    <script src="QR-script.js"></script><!-- custom script used to access the QR code converter library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><!-- library used to export the file as a .pdf -->
+
+    <footer class="footer">
+        <div class="footer-left">
+            <img src="images/EmmaPFP.png" alt="Emma's Profile" class="footer-pic">
+            <p>Designed by Emma</p>
+        </div>
+
+        <div class="footer-center">
+            <p>
+                <a href="https://www.triskelnua.com/">TriskelNua</a> © 2025 by 
+                <a href="about.html">Darragh and Emma</a> is licensed under 
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.<br />
+                QR code generator code by
+                <a href="https://github.com/nayuki/QR-Code-generator" target="_blank">Nayuki</a>.
+            </p>
+            <div style="margin-top: 0.4em;">
+                <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC" style="max-width: 1em; max-height:1em; margin-right: .2em;">
+                <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="BY" style="max-width: 1em; max-height:1em; margin-right: .2em;">
+                <img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="NC" style="max-width: 1em; max-height:1em; margin-right: .2em;">
+                <img src="https://mirrors.creativecommons.org/presskit/icons/nd.svg" alt="ND" style="max-width: 1em; max-height:1em; margin-right: .2em;">
+            </div>
+            <a href="about.html">About Us & Privacy Policy</a>
+        </div>
+
+        <div class="footer-right">
+            <p>Developed by Darragh</p>
+            <img src="images/DarraghPFP.png" alt="Darragh's Profile" class="footer-pic">
+        </div>
+    </footer>
+</body>
+</html>
